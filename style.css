@@ -1,0 +1,409 @@
+/* ==========================================================
+   style.css — Tampilan CRUD Employee (terinspirasi dari referensi)
+   ========================================================== */
+
+:root {
+    --red: #e8544b;
+    --red-dark: #d43f36;
+    --blue: #4a6bdb;
+    --blue-dark: #3a56b8;
+    --cyan: #23c1d6;
+    --cyan-dark: #1ba7ba;
+    --green: #1b6e5c;
+    --green-dark: #14584a;
+    --view-blue: #2fa8e0;
+    --view-blue-dark: #1f8dc2;
+    --gray-text: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f3f4f6;
+    --white: #ffffff;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: #1f2937;
+}
+
+/* ---------- Header ---------- */
+.topbar {
+    background: linear-gradient(90deg, var(--red), var(--red-dark));
+    color: #fff;
+    padding: 18px 28px;
+    font-size: 20px;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+}
+
+/* ---------- Container ---------- */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 28px 60px;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.toolbar-left {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    max-width: 620px;
+    min-width: 260px;
+}
+
+.search-box .icon {
+    color: var(--blue);
+    font-size: 20px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 4px;
+    font-size: 15px;
+    background: transparent;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.search-box input:focus {
+    border-color: var(--blue);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    border: none;
+    cursor: pointer;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    box-shadow: var(--shadow);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    opacity: .95;
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary   { background: linear-gradient(180deg, var(--blue), var(--blue-dark)); }
+.btn-cyan      { background: linear-gradient(180deg, var(--cyan), var(--cyan-dark)); }
+.btn-red       { background: linear-gradient(180deg, var(--red), var(--red-dark)); }
+.btn-purple    { background: linear-gradient(180deg, #a463d1, #8a44b8); }
+
+.btn-search-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px;
+}
+
+/* ---------- Card / Table wrapper ---------- */
+.card {
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+.employee-table thead th {
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 1px solid var(--border);
+    background: #fafafa;
+    white-space: nowrap;
+}
+
+.employee-table thead th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.employee-table thead th.sortable::after {
+    content: " ▾";
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+/* filter row */
+.filter-row td {
+    padding: 8px 16px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #fcfcfd;
+}
+
+.filter-row input[type="text"] {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 6px 2px;
+    font-size: 13px;
+    background: transparent;
+    color: #6b7280;
+    outline: none;
+}
+
+.filter-row input[type="text"]:focus {
+    border-color: var(--blue);
+    color: #1f2937;
+}
+
+.filter-row .btn-purple {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.employee-table tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    color: #1f2937;
+    white-space: nowrap;
+}
+
+.employee-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.employee-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.email-cell {
+    color: #4b5563;
+}
+
+/* ---------- Action Buttons (in row) ---------- */
+.row-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.icon-btn {
+    border: none;
+    width: 34px;
+    height: 32px;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: transform .12s ease, opacity .12s ease;
+}
+
+.icon-btn:hover {
+    transform: translateY(-1px);
+    opacity: .9;
+}
+
+.icon-btn.edit  { background: linear-gradient(180deg, var(--green), var(--green-dark)); }
+.icon-btn.view  { background: linear-gradient(180deg, var(--view-blue), var(--view-blue-dark)); }
+.icon-btn.del   { background: linear-gradient(180deg, var(--red), var(--red-dark)); }
+
+/* ---------- Empty state ---------- */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #9ca3af;
+    font-size: 15px;
+}
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    animation: pop .18s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(.95); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    padding: 16px 22px;
+    background: linear-gradient(90deg, var(--red), var(--red-dark));
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.modal-header .close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-body {
+    padding: 22px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s;
+}
+
+.form-group input:focus {
+    border-color: var(--blue);
+}
+
+.form-group input[readonly] {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.modal-footer {
+    padding: 14px 22px 22px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-outline {
+    background: #fff;
+    color: #374151;
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+/* ---------- View modal ---------- */
+.view-grid {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    row-gap: 14px;
+    font-size: 14px;
+}
+
+.view-grid .label {
+    color: #6b7280;
+    font-weight: 600;
+}
+
+/* ---------- Toast ---------- */
+#toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast-item {
+    min-width: 260px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    box-shadow: var(--shadow);
+    animation: slideIn .2s ease;
+}
+
+.toast-item.success { background: linear-gradient(180deg, #22a06b, #178a58); }
+.toast-item.error    { background: linear-gradient(180deg, var(--red), var(--red-dark)); }
+
+@keyframes slideIn {
+    from { transform: translateX(40px); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .container { padding: 16px; }
+    .toolbar { flex-direction: column; }
+    .search-box { max-width: 100%; }
+}

@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1625,
+        "name": "Yoshimi",
+        "lastName": "Kato",
+        "email": "ykato@classicmodelcars.com",
+        "officeCode": "Tokyo",
+        "jobTitle": "Sales Rep"
+    },
+    {
+        "id": 1621,
+        "name": "Mami",
+        "lastName": "Nishi",
+        "email": "mnishi@classicmodelcars.com",
+        "officeCode": "Tokyo",
+        "jobTitle": "Sales Rep"
+    },
+    {
+        "id": 1611,
+        "name": "Andy",
+        "lastName": "Fixter",
+        "email": "afixter@classicmodelcars.com",
+        "officeCode": "Sydney",
+        "jobTitle": "Sales Rep"
+    },
+    {
+        "id": 1612,
+        "name": "Peter",
+        "lastName": "Marsh",
+        "email": "pmarsh@classicmodelcars.com",
+        "officeCode": "Sydney",
+        "jobTitle": "Sales Rep"
+    },
+    {
+        "id": 1088,
+        "name": "William",
+        "lastName": "Patterson",
+        "email": "wpatterson@classicmodelcars.com",
+        "officeCode": "Sydney",
+        "jobTitle": "Sales Manager (APAC)"
+    },
+    {
+        "id": 1619,
+        "name": "Tom",
+        "lastName": "King",
+        "email": "tking@classicmodelcars.com",
+        "officeCode": "Sydney",
+        "jobTitle": "Sales Rep"
+    },
+    {
+        "id": 1056,
+        "name": "Mary",
+        "lastName": "Patterson",
+        "email": "mpatterso@classicmodelcars.com",
+        "officeCode": "San Francisco",
+        "jobTitle": "VP Sales"
+    },
+    {
+        "id": 1143,
+        "name": "Anthony",
+        "lastName": "Bow",
+        "email": "abow@classicmodelcars.com",
+        "officeCode": "San Francisco",
+        "jobTitle": "Sales Manager (NA)"
+    },
+    {
+        "id": 1076,
+        "name": "Jeff",
+        "lastName": "Firrelli",
+        "email": "jfirrelli@classicmodelcars.com",
+        "officeCode": "San Francisco",
+        "jobTitle": "VP Marketing"
+    }
+]
